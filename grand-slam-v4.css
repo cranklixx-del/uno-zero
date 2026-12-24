@@ -1,0 +1,68 @@
+/* UNO ZERO v4 — score-first interface */
+:root{--z-bg:#080d16;--z-panel:#111a28;--z-panel2:#172337;--z-border:#2a3a50;--z-muted:#91a0b5;--z-white:#f5f7fb;--z-yellow:#ffd34e}
+body{background:radial-gradient(ellipse at 50% -22%,#263d5a 0,transparent 46%),#080d16!important;color:var(--z-white)!important}
+.uno-float-layer{display:none!important}
+.app{width:min(100%,1180px)!important;padding:24px clamp(14px,3vw,34px) 70px!important}
+.top{margin-bottom:20px!important}.logo{transform:none!important;border-radius:16px!important;outline:0!important}
+.hero{padding:18px 22px!important;border-radius:17px!important;background:#121e30!important;border:1px solid #2e4059!important;box-shadow:none!important}
+.hero:after{display:none!important}.hero h2{font-size:clamp(18px,2.4vw,23px)!important}.hero p{font-size:12px!important;max-width:760px}
+.toolbar{margin-top:14px!important}.toolbar .btn{min-height:43px!important}
+.player-manager{margin-top:12px!important;padding:13px 16px!important;background:#101a28!important;border-color:#293a50!important;box-shadow:none!important}
+.pm-kicker{font-size:9px!important;letter-spacing:1.5px!important}.pm-copy h2{font-size:16px!important}.pm-copy p{font-size:11px!important}
+#zeroStudio{margin:14px 0 18px!important}
+.zs-topline{margin-bottom:8px!important}.zs-hero{min-height:160px!important;padding:20px 24px 14px!important;border-radius:17px!important;background:linear-gradient(112deg,#172b43,#142333 70%,#12333a)!important;box-shadow:none!important}
+.zs-copy{max-width:68%!important}.zs-copy h2{font-size:clamp(23px,3.2vw,31px)!important}.zs-copy p{font-size:11px!important}
+.zs-orbit{transform:scale(.8);transform-origin:top right;right:5%!important;top:2px!important;opacity:.82}
+.zs-hero-foot{margin-top:18px!important}
+.zs-stats{gap:8px!important;margin-top:8px!important}.zs-stat{padding:12px 15px!important;border-radius:12px!important;box-shadow:none!important;background:#111a28!important}.zs-stat-accent{background:#211f19!important}
+.zs-stat>span{font-size:8px!important}.zs-stat strong{font-size:24px!important;margin:5px 0 1px!important}.zs-stat small{font-size:9px!important}
+.zs-section-head{margin:21px 2px 9px!important}.zs-section-head h3{font-size:17px!important}
+.zs-rankings{gap:6px!important}.zs-rank{padding:9px 11px!important;border-radius:11px!important;background:#101a28!important}.zs-rank.is-leading{background:#211f19!important}
+.zs-chart-card{background:#101a28!important;border-radius:13px!important}
+.zs-actions{margin-top:9px!important}.zs-action{min-height:41px!important}
+.head{margin:25px 2px 10px!important}.head h2{font-size:19px!important}
+.card{border-radius:15px!important;background:#101a28!important;box-shadow:none!important}
+.scroll{overflow:auto!important;max-height:68vh!important;overscroll-behavior:contain}
+table{min-width:660px!important}
+thead{position:sticky;top:0;z-index:5}
+thead th{height:48px!important;background:#1a293e!important;font-size:10px!important;letter-spacing:.07em!important}
+thead th:first-child{position:sticky;left:0;z-index:7;background:#243650!important}
+tbody th{position:sticky;left:0;z-index:2;background:#172438!important}
+tbody tr:nth-child(even) th,tbody tr:nth-child(even) td{background:#131f30!important}
+tbody tr:nth-child(even) th{background:#1b2a40!important}
+tbody th,tbody td{height:62px!important}
+.name{font-size:13px!important;padding:9px 3px!important}
+.num{height:46px!important;min-width:48px!important;font-size:18px!important;border-radius:9px!important}
+.sum{font-size:18px!important;background:#2b291f!important}
+.note{font-size:10px!important;padding:10px 13px!important}
+.tools{gap:8px!important}.tools .btn{min-height:43px!important}
+.history{background:#101a28!important;border-radius:14px!important;box-shadow:none!important}
+.item{background:#172438!important}
+.z4-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.z4-tools{display:flex;gap:7px;flex-wrap:wrap}
+.z4-tool{min-height:38px;padding:0 12px;border:1px solid #344760;border-radius:10px;background:#172438;color:#dce5f2;font:800 11px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
+.z4-tool.primary{background:#ffd34e;color:#171b26;border-color:#ffe28a}
+.z4-tool[aria-pressed=true]{background:#263b57;border-color:#ffd34e;color:#ffe08a}
+.z4-hint{color:#8292a8;font-size:10px}
+body.z4-focus .top,body.z4-focus .hero,body.z4-focus #zeroStudio,body.z4-focus .foot,body.z4-focus .history{display:none!important}
+body.z4-focus .app{max-width:1320px!important;padding-top:12px!important}
+body.z4-focus .head{margin-top:8px!important}
+body.z4-focus .player-manager{margin-top:0!important}
+body.z4-focus .scroll{max-height:calc(100vh - 220px)!important}
+body.z4-focus .z4-toolbar{position:sticky;top:0;z-index:20;padding:8px 0;background:#080d16}
+@media(max-width:650px){
+ .app{padding:12px 10px 44px!important}.top{margin-bottom:14px!important}
+ .zs-hero{min-height:154px!important;padding:17px 15px 12px!important}
+ .zs-copy{max-width:73%!important}.zs-copy h2{font-size:23px!important}.zs-copy p{font-size:10px!important}
+ .zs-orbit{right:-34px!important;transform:scale(.66)!important}
+ .zs-stats{gap:5px!important}.zs-stat{padding:10px 8px!important}.zs-stat strong{font-size:19px!important}.zs-stat-accent strong{font-size:16px!important}
+ .zs-stat>span{font-size:7px!important;letter-spacing:.4px!important}.zs-stat small{font-size:8px!important}
+ .zs-rank{gap:7px!important}.zs-rank-name{font-size:10px!important}
+ .z4-toolbar{align-items:flex-start}.z4-tools{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .z4-tool{padding:0 5px;font-size:10px}
+ .scroll{max-height:62vh!important}
+ .player-manager{display:block!important}.pm-actions{display:grid!important;grid-template-columns:1fr 1fr!important;margin-top:10px!important}
+ .pm-actions .btn{font-size:10px!important;padding:0 7px!important}
+}
+@media(prefers-reduced-motion:reduce){.z4-tool{transition:none!important}}
+@media print{body{background:#fff!important;color:#111!important}.uno-float-layer,.top,.hero,#zeroStudio,.player-manager,.z4-toolbar,.tools,.foot{display:none!important}.app{width:100%!important;padding:0!important}.card,.history{background:#fff!important;border:1px solid #bbb!important;box-shadow:none!important}.scroll{max-height:none!important;overflow:visible!important}table{min-width:0!important}.num{color:#111!important;background:#fff!important;border:0!important}.sum{color:#111!important;background:#eee!important}thead th,tbody th{position:static!important;background:#eee!important;color:#111!important}}

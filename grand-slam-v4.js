@@ -1,0 +1,12 @@
+(()=>{'use strict';
+const app=document.querySelector('.app'),head=document.querySelector('.head'),card=document.querySelector('.card');
+if(!app||!head||!card||document.querySelector('.z4-toolbar'))return;
+const bar=document.createElement('section');bar.className='z4-toolbar';bar.innerHTML='<span class="z4-hint">SPIELSTEUERUNG · Schnellzugriff</span><div class="z4-tools"><button class="z4-tool primary" type="button" id="z4Focus" aria-pressed="false">Spielmodus</button><button class="z4-tool" type="button" id="z4Copy">Zwischenstand kopieren</button><button class="z4-tool" type="button" id="z4Print">Drucken / PDF</button></div>';
+head.before(bar);
+const focus=bar.querySelector('#z4Focus');
+focus.addEventListener('click',()=>{const on=document.body.classList.toggle('z4-focus');focus.setAttribute('aria-pressed',String(on));focus.textContent=on?'Ansicht verlassen':'Spielmodus';});
+bar.querySelector('#z4Print').addEventListener('click',()=>window.print());
+bar.querySelector('#z4Copy').addEventListener('click',async()=>{const rows=[...document.querySelectorAll('#rows tr')],names=rows.map((r,i)=>r.querySelector('.name')?.value.trim()||'Spieler '+(i+1)),scores=rows.map(r=>Number(r.querySelector('.sum')?.textContent)||0),sorted=names.map((name,i)=>({name,score:scores[i]})).sort((a,b)=>a.score-b.score),count=(document.querySelector('#count')?.textContent.match(/\d+/)||['0'])[0],out=['UNO ZERO · Zwischenstand',count+' von 9 Runden',...sorted.map((x,i)=>(i+1)+'. '+x.name+' — '+x.score+' Punkte')].join('\n');try{await navigator.clipboard.writeText(out);toast('Zwischenstand kopiert.')}catch(e){const t=document.createElement('textarea');t.value=out;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();try{document.execCommand('copy');toast('Zwischenstand kopiert.')}catch(_){toast('Kopieren nicht möglich.')}t.remove();}});
+function toast(msg){let t=document.querySelector('#uzToast');if(!t){t=document.createElement('div');t.id='uzToast';t.className='uz-toast';document.body.append(t);}t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2200);}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('z4-focus')){document.body.classList.remove('z4-focus');focus.setAttribute('aria-pressed','false');focus.textContent='Spielmodus';}});
+})();
