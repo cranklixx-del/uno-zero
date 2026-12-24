@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "UNO ZERO – Spielstand",
+  "short_name": "UNO ZERO",
+  "description": "Digitaler UNO ZERO Spielzettel mit neun Runden und automatischer Gesamtwertung.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1020",
+  "theme_color": "#10172a",
+  "icons": [
+    {"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"},
+    {"src":"./apple-touch-icon.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}
