@@ -1,4 +1,4 @@
-const CACHE='uno-zero-app-v8';
+const CACHE='uno-zero-app-v9';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg','./apple-touch-icon.png','./grand-slam.css','./grand-slam.js','./grand-slam-v2.css','./grand-slam-v3.css','./grand-slam-v3.js','./grand-slam-v4.css','./grand-slam-v4.js','./grand-slam-v5.css','./grand-slam-v5.js'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)));self.skipWaiting()});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))));self.clients.claim()});
