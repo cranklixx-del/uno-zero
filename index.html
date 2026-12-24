@@ -12,6 +12,7 @@ document.querySelectorAll('[data-r]').forEach(e=>e.addEventListener('change',()=
 $('playerCount').textContent=N+' Spieler im Spiel';$('count').textContent=d.rounds.length+' von 9 Runden';
 $('list').innerHTML=d.rounds.length?d.rounds.map((r,i)=>'<div class="item"><b>Runde '+(i+1)+'</b> · '+r.scores.map((v,p)=>esc(d.names[p])+': '+num(v)).join('　')+'</div>').join(''):'<div class="empty">Noch keine Runden eingetragen.</div>';
 }
+$('rows').addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.matches('[data-draft]'))return;e.preventDefault();const inputs=[...document.querySelectorAll('[data-draft]')];const i=inputs.indexOf(e.target);if(i>=0&&i<inputs.length-1){inputs[i+1].focus();inputs[i+1].select()}else if(i===inputs.length-1){$('finish').click()}});
 function updateTotals(){document.querySelectorAll('#rows tr').forEach((tr,i)=>{let c=tr.querySelector('.sum');if(c)c.textContent=total(i)})}
 $('addPlayer').onclick=()=>{N++;d.names.push('Spieler '+N);draft.push('');d.rounds.forEach(r=>r.scores.push(0));save();draw()};
 $('removePlayer').onclick=()=>{if(N<=2){alert('Ein Spiel braucht mindestens zwei Spieler.');return}if(!confirm('Letzten Spieler aus allen Runden entfernen?'))return;N--;d.names.pop();draft.pop();d.rounds.forEach(r=>r.scores.pop());save();draw()};
