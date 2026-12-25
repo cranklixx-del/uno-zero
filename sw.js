@@ -1,4 +1,4 @@
-const CACHE = 'uno-zero-app-v13';
+const CACHE = 'uno-zero-app-v14';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest', './icon.svg', './apple-touch-icon.png',
   './grand-slam.css', './grand-slam.js', './grand-slam-v2.css',
